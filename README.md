@@ -1,23 +1,23 @@
 <p align="center">
-  <img src="docs/kapak.png" alt="PardusDPI Android: Pardus uygulamasının telefon sürümü">
+  <img src="docs/kapak.png" alt="AndroiDNS: PardusDPI'nin telefon sürümü">
 </p>
 
 <p align="center">
-  <a href="https://github.com/AhmetKasimTekfidan/PardusDPI-Android/releases/latest"><img src="https://img.shields.io/github/v/release/AhmetKasimTekfidan/PardusDPI-Android?label=s%C3%BCr%C3%BCm&color=38bdf8" alt="Son sürüm"></a>
+  <a href="https://github.com/AhmetKasimTekfidan/AndroiDNS/releases/latest"><img src="https://img.shields.io/github/v/release/AhmetKasimTekfidan/AndroiDNS?label=s%C3%BCr%C3%BCm&color=38bdf8" alt="Son sürüm"></a>
   <img src="https://img.shields.io/badge/Android-8.0%2B-3fd07a" alt="Android 8.0 ve üstü">
   <img src="https://img.shields.io/badge/Kotlin-2-9b87f5" alt="Kotlin 2">
   <img src="https://img.shields.io/badge/root-gerekmez-f5a623" alt="Root gerekmez">
 </p>
 
 <p align="center">
-  <b><a href="https://github.com/AhmetKasimTekfidan/PardusDPI-Android/releases/latest">⬇ APK indir</a></b> ·
+  <b><a href="https://github.com/AhmetKasimTekfidan/AndroiDNS/releases/latest">⬇ APK indir</a></b> ·
   <a href="#kurulum">Kurulum</a> ·
   <a href="#ekranlar">Ekranlar</a> ·
   <a href="#nasıl-çalışır">Nasıl çalışır?</a> ·
   <a href="#sınırlar">Sınırlar</a>
 </p>
 
-[PardusDPI](https://github.com/AhmetKasimTekfidan/PardusDPI)'nin telefon sürümüdür. Aynı koyu
+AndroiDNS, [PardusDPI](https://github.com/AhmetKasimTekfidan/PardusDPI)'nin telefon sürümüdür. Aynı koyu
 arayüzü, aynı yöntemleri ve aynı kullanımı Android'e taşır. Bağlantıların ilk paketlerini
 bölerek ve sıralarını değiştirerek, site adına bakan derin paket incelemesi (DPI) sistemlerinin
 nasıl çalıştığını denemenizi sağlar. **Eğitim ve test amaçlıdır.**
@@ -47,13 +47,15 @@ Görüntüler sanal bir Android 14 cihazında, test trafiğiyle alındı.
 
 ## Kurulum
 
-1. Telefonda [son sürümden](https://github.com/AhmetKasimTekfidan/PardusDPI-Android/releases/latest) `.apk` dosyasını indirin.
+1. Telefonda [son sürümden](https://github.com/AhmetKasimTekfidan/AndroiDNS/releases/latest) `.apk` dosyasını indirin.
 2. Dosyayı açın. Android sorarsa tarayıcıya **bu kaynaktan yükleme** izni verin.
-3. **PardusDPI**'yi açıp sağ üstteki anahtara basın ve VPN iznini onaylayın.
+3. **AndroiDNS**'i açıp sağ üstteki anahtara basın ve VPN iznini onaylayın.
 
 **Bir site açılmıyorsa:** **Yöntem** sekmesinde sitenin adını yazıp **Çalışan yöntemi bul**'a basın.
 
-**Arka planda kapanıyorsa:** Telefonun pil ayarlarında PardusDPI'yi **kısıtlanmamış** yapın. Android'in VPN
+**Eski sürüm (PardusDPI 1.0.0) kuruluysa:** Yeni APK'yı üzerine kurun; adı AndroiDNS olur, ayarlarınız kalır.
+
+**Arka planda kapanıyorsa:** Telefonun pil ayarlarında AndroiDNS'i **kısıtlanmamış** yapın. Android'in VPN
 ayarlarından **Her zaman açık VPN**'i de etkinleştirebilirsiniz.
 
 ## Nasıl çalışır?
@@ -61,7 +63,7 @@ ayarlarından **Her zaman açık VPN**'i de etkinleştirebilirsiniz.
 ```mermaid
 flowchart TB
     A[Uygulamalar] --> B[Android VPN arabirimi]
-    B --> C[PardusDPI<br>telefonun içinde]
+    B --> C[AndroiDNS<br>telefonun içinde]
     C -->|bölünmüş, sırası değişmiş<br>ve sahte paketler| D{DPI}
     D -->|site adını göremez| E[İnternet]
 ```
@@ -131,4 +133,4 @@ JDK 21 ve Android SDK 36 gerekir.
 ## Teşekkür
 
 Yöntemlerin kaynağı, ValdikSS ve katkıcılarının [GoodbyeDPI](https://github.com/ValdikSS/GoodbyeDPI)
-projesidir. PardusDPI bağımsız bir projedir; GoodbyeDPI ve Pardus ile resmî bir bağı yoktur.
+projesidir. AndroiDNS bağımsız bir projedir; GoodbyeDPI ve Pardus ile resmî bir bağı yoktur.

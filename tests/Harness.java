@@ -5,7 +5,7 @@ import java.nio.channels.DatagramChannel;
 import java.nio.channels.SocketChannel;
 import java.nio.file.Files;
 import java.util.HashMap;
-import tr.org.pardusdpi.core.*;
+import tr.org.androidns.core.*;
 
 /**
  * Telefondaki motoru Linux'ta gerçek bir TUN aygıtıyla çalıştırır.

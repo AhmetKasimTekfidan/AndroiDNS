@@ -11,15 +11,16 @@ val signing = Properties().apply {
 }
 
 android {
-    namespace = "tr.org.pardusdpi"
+    namespace = "tr.org.androidns"
     compileSdk = 36
 
     defaultConfig {
+        // İlk sürümün kimliği. Değişirse güncelleme eski uygulamanın üzerine kurulmaz.
         applicationId = "tr.org.pardusdpi"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
     }
 
     signingConfigs {

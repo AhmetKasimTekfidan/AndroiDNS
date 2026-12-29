@@ -48,8 +48,10 @@ Görüntüler sanal bir Android 14 cihazında, test trafiğiyle alındı.
 ## Kurulum
 
 1. Telefonda [son sürümden](https://github.com/AhmetKasimTekfidan/AndroiDNS/releases/latest) `.apk` dosyasını indirin.
-2. Dosyayı açın. Android sorarsa tarayıcıya **bu kaynaktan yükleme** izni verin.
-3. **AndroiDNS**'i açıp sağ üstteki anahtara basın ve VPN iznini onaylayın.
+2. Dosyayı açın. "Bilinmeyen kaynak" uyarısı çıkarsa **Ayarlar**'a basıp **bu kaynaktan yükleme** iznini verin, sonra
+   dosyayı yeniden açıp **Yükle**'ye basın.
+3. **AndroiDNS**'i açıp sağ üstteki anahtara basın ve VPN bağlantı isteğini onaylayın.
+4. Android 13 ve üstünde bildirim izni sorulur. İsteğe bağlıdır; verirseniz çalışma durumu bildirimlerde görünür.
 
 **Bir site açılmıyorsa:** **Yöntem** sekmesinde sitenin adını yazıp **Çalışan yöntemi bul**'a basın.
 
@@ -57,6 +59,12 @@ Görüntüler sanal bir Android 14 cihazında, test trafiğiyle alındı.
 
 **Arka planda kapanıyorsa:** Telefonun pil ayarlarında AndroiDNS'i **kısıtlanmamış** yapın. Android'in VPN
 ayarlarından **Her zaman açık VPN**'i de etkinleştirebilirsiniz.
+
+> [!NOTE]
+> **2027'de kurulum değişebilir.** Google, Play Store dışından kurulan uygulamalarda da geliştirici doğrulaması
+> istemeye başlıyor. Kural [Ocak 2027'de başlayıp birkaç ay içinde tüm ülkelere yayılacak](https://developer.android.com/blog/posts/android-developer-verification-2027).
+> AndroiDNS şu an kayıtlı değildir. Kural telefonunuza geldiğinde Android'in kayıtlı olmayan uygulamalar için
+> sunduğu "gelişmiş akış" adımlarını izlemeniz gerekebilir.
 
 ## Nasıl çalışır?
 

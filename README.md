@@ -41,7 +41,7 @@ nasıl çalıştığını denemenizi sağlar. **Eğitim ve test amaçlıdır.**
 | **Site listesi** | **Gelişmiş** | **Site ayrıntısı** |
 | <img src="docs/liste.png" alt="Site listesi sekmesi"> | <img src="docs/gelismis.png" alt="Gelişmiş sekmesindeki GoodbyeDPI seçenekleri"> | <img src="docs/siteler.png" alt="Site tablosunda seçilen sitenin ayrıntısı"> |
 
-Görüntüler Android 14 test cihazında, gerçek trafikle alındı.
+Görüntüler sanal bir Android 14 cihazında, test trafiğiyle alındı.
 
 ## Kurulum
 

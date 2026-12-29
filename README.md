@@ -135,7 +135,7 @@ JDK 21 ve Android SDK 36 gerekir.
 
 İmzalı paket için `imza.properties` dosyası gerekir (`dosya`, `ad`, `parola`). Dosya yoksa imzasız APK üretilir.
 
-`tests/` betikleri ağ ayarlarını değiştirir; yalnızca sanal makinede çalıştırın. DPI benzetimi
+`tests/` betikleri ağ ayarlarını değiştirir. DPI benzetimi
 [PardusDPI deposundadır](https://github.com/AhmetKasimTekfidan/PardusDPI/blob/main/tests/dpi_sim.py).
 
 ## Teşekkür

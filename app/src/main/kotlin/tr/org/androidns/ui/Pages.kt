@@ -88,6 +88,7 @@ fun aboutPage(context: Context): View = context.formPage {
     fun paragraph(text: String) = add(context.label(text), top = 10)
 
     add(context.heading("AndroiDNS ${BuildConfig.VERSION_NAME}"))
+    add(context.label("by Ahmetkasim"), top = 2)
     paragraph("GoodbyeDPI yöntemlerinin telefon için yeniden yazımı. Eğitim ve test amaçlıdır.")
     paragraph("AndroiDNS bir VPN hizmeti değildir. Android root olmadan paketlere yalnızca VPN izniyle erişim verir; bu izin bunun için istenir. " +
         "Trafik telefonda işlenip doğrudan siteye gider, IP adresiniz değişmez ve IP düzeyindeki engeller aşılmaz.")

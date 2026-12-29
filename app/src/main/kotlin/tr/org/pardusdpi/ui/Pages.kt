@@ -89,8 +89,8 @@ fun aboutPage(context: Context): View = context.formPage {
 
     add(context.heading("PardusDPI ${BuildConfig.VERSION_NAME}"))
     paragraph("GoodbyeDPI yöntemlerinin telefon için yeniden yazımı. Eğitim ve test amaçlıdır.")
-    paragraph("Android'in VPN izniyle çalışır, fakat uzak bir VPN sunucusu yoktur: trafik telefonda işlenip doğrudan siteye gider. " +
-        "IP adresinizi gizlemez ve IP düzeyindeki engelleri aşmaz.")
+    paragraph("PardusDPI bir VPN hizmeti değildir. Android root olmadan paketlere yalnızca VPN izniyle erişim verir; bu izin bunun için istenir. " +
+        "Trafik telefonda işlenip doğrudan siteye gider, IP adresiniz değişmez ve IP düzeyindeki engeller aşılmaz.")
     paragraph("Şifreli içerik çözülmez. Bağlantı kayıtları diske yazılmaz.")
 
     add(context.heading("Pardus sürümünden farkı"), top = 18)

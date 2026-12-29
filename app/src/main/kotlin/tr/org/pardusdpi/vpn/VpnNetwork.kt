@@ -1,15 +1,19 @@
 package tr.org.pardusdpi.vpn
 
+import android.annotation.SuppressLint
 import android.net.VpnService
+import android.os.Build
 import android.os.ParcelFileDescriptor
 import android.system.ErrnoException
 import android.system.Os
 import android.system.OsConstants
 import android.system.StructPollfd
 import tr.org.pardusdpi.core.Network
+import java.io.FileDescriptor
 import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.io.IOException
+import java.net.Socket
 import java.nio.channels.DatagramChannel
 import java.nio.channels.SocketChannel
 
@@ -54,18 +58,38 @@ class VpnNetwork(private val service: VpnService, private val device: ParcelFile
         if (!service.protect(channel.socket())) throw IOException("soket VPN dışına alınamadı")
     }
 
+    override fun setTtl(channel: SocketChannel, ttl: Int) {
+        val socket = channel.socket()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            ParcelFileDescriptor.fromSocket(socket).use { setTtl(it.fileDescriptor, ttl) }
+        } else {
+            setTtl(descriptorOf(socket), ttl)
+        }
+    }
+
     /** Soket IPv6 türünde olup IPv4 taşıyabilir; bu yüzden iki ayar da yapılır, biri yeterlidir. */
-    override fun setTtl(channel: SocketChannel, ttl: Int) = ParcelFileDescriptor.fromSocket(channel.socket()).use {
-        val v4 = set(it, OsConstants.IPPROTO_IP, OsConstants.IP_TTL, ttl)
-        val v6 = set(it, OsConstants.IPPROTO_IPV6, OsConstants.IPV6_UNICAST_HOPS, ttl)
+    private fun setTtl(socket: FileDescriptor, ttl: Int) {
+        val v4 = set(socket, OsConstants.IPPROTO_IP, OsConstants.IP_TTL, ttl)
+        val v6 = set(socket, OsConstants.IPPROTO_IPV6, OsConstants.IPV6_UNICAST_HOPS, ttl)
         if (!v4 && !v6) throw IOException("TTL ayarlanamadı")
     }
 
-    private fun set(socket: ParcelFileDescriptor, level: Int, option: Int, value: Int) = try {
-        Os.setsockoptInt(socket.fileDescriptor, level, option, value)
+    private fun set(socket: FileDescriptor, level: Int, option: Int, value: Int) = try {
+        Os.setsockoptInt(socket, level, option, value)
         true
     } catch (_: ErrnoException) {
         false
+    }
+
+    /**
+     * Android 10'dan önce [ParcelFileDescriptor.fromSocket] kopya değil soketin kendisini verir; onu
+     * kapatmak bağlantıyı koparır. Bu işlev Android 8'de serbest, Android 9'un izinli listesindedir.
+     */
+    @SuppressLint("DiscouragedPrivateApi")
+    private fun descriptorOf(socket: Socket) = try {
+        Socket::class.java.getMethod("getFileDescriptor$").invoke(socket) as FileDescriptor
+    } catch (error: ReflectiveOperationException) {
+        throw IOException(error)
     }
 
     /** Bekleyen okumayı sonlandırır. */

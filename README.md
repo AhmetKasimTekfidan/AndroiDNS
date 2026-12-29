@@ -25,7 +25,9 @@ nasıl çalıştığını denemenizi sağlar. **Eğitim ve test amaçlıdır.**
 ## Özellikler
 
 - **Tek anahtar.** Açınca çalışır, telefon her açıldığında kendiliğinden başlar.
-- **Root istemez.** Android'in VPN arabirimini kullanır; trafik başka bir sunucuya gitmez, telefonda işlenir.
+- **VPN hizmeti değildir.** Trafik başka bir sunucuya gitmez, telefonda işlenir; IP adresiniz değişmez. Android
+  root olmadan paketlere yalnızca VPN izniyle erişim verdiği için açılışta bu izin istenir.
+- **Root istemez.** Bilgisayardaki sürücünün işini Android'in VPN arabirimi görür.
 - **Canlı grafikler.** Ağ, bağlantı, parça, sahte paket ve DNS sayıları her saniye yenilenir.
 - **Çalışan yöntemi kendi bulur.** Açılmayan sitenin adını yazın, yöntemleri sırayla dener ve işe yarayanı kaydeder.
 - **11 hazır yöntem.** GoodbyeDPI'nin 1-9 modları, Türkiye ayarı ve site adını ortasından bölen Güçlü mod.
@@ -99,8 +101,8 @@ Android root olmadan ham paket göndermeye izin vermez. Bu yüzden:
 - Android'in VPN arabirimini kullandığı için başka bir VPN ile aynı anda çalışmaz.
 - IP adresini gizlemez, IP düzeyindeki engeli aşmaz.
 - DNS yönlendirmesi şifresizdir; sorguları seçilen sağlayıcı görür.
-- Android 14'te (sanal cihaz) ve gerçek Linux çekirdeğinde, benzetilmiş dört DPI türüne karşı denendi.
-  Gerçek bir telefonda ve gerçek bir internet sağlayıcısının engelinde sonuç değişebilir.
+- Android 14'te (sanal cihaz) benzetilmiş dört DPI türüne karşı, Android 9'da (sanal cihaz) yalnızca engelsiz gerçek
+  sitelerle denendi. Gerçek bir telefonda ve gerçek bir internet sağlayıcısının engelinde denenmedi.
 
 ## Geliştirme
 
